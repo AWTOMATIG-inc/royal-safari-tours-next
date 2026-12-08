@@ -326,6 +326,7 @@ export default function TourPackageForm({ tourPackage, locations = [] }) {
                 {...register("discountPrice")}
                 className="w-full mt-1.5 bg-sand border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-primary focus:outline-none focus:border-secondary font-inter"
               />
+              {errors.discountPrice && <p className="text-xs text-rose-500 mt-1">{errors.discountPrice.message}</p>}
             </div>
 
             {/* Hotel Rating (1-5 Star Dropdown) */}

@@ -225,11 +225,11 @@ export default function TourCardPage({ tourPackages = [], pagination = { page: 1
                       </h3>
                       <div className="text-right shrink-0">
                         <span className="font-bold text-sm sm:text-base text-[#0D231E] font-mono">
-                          ৳{Number(pkg.price || 0).toLocaleString()}
+                          ৳{Number(pkg.discountPrice || pkg.price || 0).toLocaleString()}
                         </span>
                         {pkg.discountPrice && (
                           <span className="block text-[10px] text-gray-400 line-through font-mono">
-                            ৳{Number(pkg.discountPrice).toLocaleString()}
+                            ৳{Number(pkg.price || 0).toLocaleString()}
                           </span>
                         )}
                       </div>
