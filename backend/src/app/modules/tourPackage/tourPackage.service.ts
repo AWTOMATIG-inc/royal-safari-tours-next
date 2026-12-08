@@ -2,6 +2,12 @@ import { prisma } from "../../utils/prisma";
 import path from "path";
 import fs from "fs";
 
+const assertDiscountBelowPrice = (price: unknown, discountPrice: unknown) => {
+  if (discountPrice && Number(discountPrice) >= Number(price)) {
+    throw Object.assign(new Error("Discounted price must be lower than the regular price"), { statusCode: 400 });
+  }
+};
+
 export const createPackage = async (data: any) => {
   const title = data.title || "Untitled Package";
   const slug = data.slug || title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -36,6 +42,8 @@ export const createPackage = async (data: any) => {
       }
     }
   }
+
+  assertDiscountBelowPrice(packageData.price, packageData.discountPrice);
 
   return await prisma.tourPackage.create({
     data: {
@@ -161,6 +169,18 @@ export const updatePackage = async (id: string, data: any) => {
 
   if (packageData.discountPrice !== undefined) {
     packageData.discountPrice = packageData.discountPrice ? parseFloat(packageData.discountPrice) : null;
+  }
+
+  // Only check when a price field changes; a partial update falls back to the stored value
+  if (packageData.price !== undefined || packageData.discountPrice !== undefined) {
+    const current = await prisma.tourPackage.findUnique({
+      where: { id },
+      select: { price: true, discountPrice: true },
+    });
+    assertDiscountBelowPrice(
+      packageData.price ?? current?.price,
+      packageData.discountPrice !== undefined ? packageData.discountPrice : current?.discountPrice,
+    );
   }
 
   // Process location string / object to populate locationId & locationName

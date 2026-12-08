@@ -22,7 +22,14 @@ export const tourPackageYupSchema = (isEdit) =>
       .number()
       .typeError("Discount price must be a number")
       .nullable()
-      .transform((value, originalValue) => (originalValue === "" ? null : value)),
+      .transform((value, originalValue) => (originalValue === "" ? null : value))
+      .test(
+        "below-regular-price",
+        "Discounted price must be lower than the regular price",
+        function (value) {
+          return !value || value < this.parent.price;
+        },
+      ),
     hotelRating: yup
       .number()
       .typeError("Hotel rating must be selected (1-5)")

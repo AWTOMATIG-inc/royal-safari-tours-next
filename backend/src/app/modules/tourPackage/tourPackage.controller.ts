@@ -11,7 +11,7 @@ export const createPackage = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error: any) {
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+    res.status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR).json({
       success: false,
       message: error.message || "Failed to create tour package",
     });
@@ -75,7 +75,7 @@ export const updatePackage = async (req: Request, res: Response) => {
       data: result,
     });
   } catch (error: any) {
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+    res.status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR).json({
       success: false,
       message: error.message || "Failed to update tour package",
     });
